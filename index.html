@@ -4,158 +4,316 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smarlee</title>
-<meta name="claude:search" content="Site vitrine de Smarlee, une jeune boutique d'ustensiles et de petits gadgets de cuisine. On y voit les produits avec leur photo et leur prix en euros, une présentation de la boutique et la façon de commander par message. Page blanche et rouge, comme un petit catalogue en ligne.">
-<meta name="description" content="Smarlee : ustensiles et petits gadgets de cuisine pratiques. Livraison en Belgique, commande par message.">
+<meta name="claude:search" content="Site de la boutique Smarlee en quatre langues (français, néerlandais, allemand, anglais) : accueil avec bannière et catégories, produits de cuisine et petit électroménager avec photo et prix en euros, recherche, panier qui prépare une commande par email, page Idées cadeaux, contact par Facebook ou email. Page blanche et rouge.">
+<meta name="description" content="Smarlee : ustensiles de cuisine, petit électroménager et bientôt plus. Livraison en Belgique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1d1716,#f5efec);--soft:light-dark(#6b5f5b,#bfb3ae);--red:#d7262f;--band:light-dark(#fbeceb,#2a1b19);--card:light-dark(#ffffff,#211816);--line:light-dark(#eadedc,#3a2b28)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1d1716,#f5efec);--soft:light-dark(#6b5f5b,#bfb3ae);--red:#d7262f;--band:light-dark(#fbeceb,#2a1b19);--card:light-dark(#ffffff,#211816);--line:light-dark(#eadedc,#3a2b28);--tile:light-dark(#f7f3f2,#241b19)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.topband{background:var(--band);font-size:14px;font-weight:600}
+.topband .wrap{display:flex;justify-content:center;gap:10px 34px;flex-wrap:wrap;padding-block:7px}
+.topband span::before{content:"✓ ";color:var(--red)}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:26px;letter-spacing:-.5px;text-decoration:none}
+.head{display:flex;align-items:center;gap:18px;min-height:66px;flex-wrap:wrap;padding-block:8px}
+.logo{font-weight:800;font-size:28px;letter-spacing:-.5px;text-decoration:none}
 .logo span{color:var(--red)}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{text-decoration:none;color:var(--soft);padding:10px 0}
-nav a:hover,nav a:focus-visible{color:var(--red)}
-.hero{background:var(--red);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:56px}
-.hero h1{font-size:clamp(34px,5.4vw,54px);line-height:1.05;margin:0 0 18px;font-weight:800}
-.hero p{font-size:18px;max-width:34em;margin:0 0 26px;opacity:.95}
-.btn{display:inline-block;background:#fff;color:var(--red);font-weight:600;padding:13px 24px;border-radius:999px;text-decoration:none;min-height:44px}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.hero figure{margin:0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-.hero img{display:block;width:100%;height:auto}
-.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-weight:600}
-section{padding-block:64px}
-h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 10px}
-.lead{color:var(--soft);margin:0 0 34px;max-width:40em}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.search{flex:1;display:flex;min-width:220px;max-width:620px}
+.search input{flex:1;font:inherit;padding:10px 16px;border:2px solid var(--line);border-right:0;border-radius:999px 0 0 999px;background:var(--bg);color:var(--ink);min-height:44px}
+.search input:focus{outline:none;border-color:var(--red)}
+.search button{font:inherit;font-weight:600;border:0;background:var(--red);color:#fff;padding:0 16px;border-radius:0 999px 999px 0;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}.search button svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round}
+.links{display:flex;gap:16px;font-size:15px}
+.links a{text-decoration:none;color:var(--soft);padding:10px 0}
+.links a:hover{color:var(--red)}
+.menu{border-top:1px solid var(--line)}
+.menu .wrap{display:flex;gap:6px 22px;overflow-x:auto;scrollbar-width:none}
+.menu a{white-space:nowrap;text-decoration:none;padding:10px 0;font-size:15px;font-weight:600;border-bottom:3px solid transparent}
+.menu a:hover,.menu a.on{color:var(--red);border-color:var(--red)}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;padding-block:24px}
+.banner{position:relative;border-radius:18px;overflow:hidden;background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch}
+.banner .txt{padding:34px 28px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.banner h1{margin:0;font-size:clamp(28px,3.6vw,44px);line-height:1.05;font-weight:800}
+.banner p{margin:0;opacity:.95}
+.banner img{width:100%;height:100%;object-fit:cover;display:block;min-height:260px}
+.btn{display:inline-block;align-self:flex-start;background:#fff;color:var(--red);font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none;min-height:44px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.tile{display:flex;align-items:center;gap:12px;background:var(--tile);border-radius:14px;padding:10px 12px;text-decoration:none;min-height:76px;border:1px solid transparent}
+.tile:hover{border-color:var(--red)}
+.tile .ic{width:56px;height:56px;flex:none;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.tile .ic img{width:100%;height:100%;object-fit:contain}
+.tile .ic svg{width:34px;height:34px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:15.5px;line-height:1.2;display:block}
+.tile small{color:var(--soft);font-size:13px}
+section{padding-block:34px}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 6px}
+.lead{color:var(--soft);margin:0 0 22px;max-width:40em}
+.row-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.row-head a{color:var(--red);font-weight:600;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .card .ph{background:#fff;aspect-ratio:1/1;display:flex;align-items:center}
 .card img{display:block;width:100%;height:auto}
-.card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h3{margin:0;font-size:19px;line-height:1.25}
-.card p{margin:0;color:var(--soft);font-size:15.5px;flex:1}
-.price{font-weight:800;font-size:24px;color:var(--red)}
+.card .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:18px;line-height:1.25}
+.card p{margin:0;color:var(--soft);font-size:15px;flex:1}
+.price{font-weight:800;font-size:23px;color:var(--red)}
+.tag{align-self:flex-start;background:var(--red);color:#fff;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px}
+.promo{background:var(--band);border-radius:18px;padding:26px;display:flex;gap:18px;align-items:center}
+.promo svg{width:48px;height:48px;flex:none;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.soon{background:var(--tile);border-radius:18px;padding:40px 24px;text-align:center;color:var(--soft)}
+.soon strong{display:block;color:var(--ink);font-size:22px;margin-bottom:6px}
+.crumbs{font-size:14px;color:var(--soft);margin:18px 0 6px}
+.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--red)}
 .about{background:var(--band)}
 .about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
 .about p{margin:0 0 14px;max-width:36em}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
 .steps li{background:var(--card);border-radius:14px;padding:16px 18px 16px 62px;position:relative;border:1px solid var(--line)}
 .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
-.contact .box{border:2px solid var(--red);border-radius:22px;padding:32px;display:grid;gap:12px;max-width:760px}
+.contact .box{border:2px solid var(--red);border-radius:22px;padding:30px;display:grid;gap:12px;max-width:760px}
 .contact p{margin:0}
-.couverture img{width:100%;height:auto;border-radius:14px;object-fit:cover}
-.vitrine{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.vitrine img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--soft);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:820px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{padding-block:36px}section{padding-block:46px}}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.banner{grid-template-columns:minmax(0,1fr)}.banner img{min-height:200px;max-height:240px}.links{display:none}.about .wrap{grid-template-columns:minmax(0,1fr)}.tile .ic{width:46px;height:46px}}
+
+.topband .wrap{justify-content:space-between;align-items:center}
+.band-l{display:flex;gap:10px 30px;flex-wrap:wrap}
+.langsel{display:flex;align-items:center;gap:6px}
+.langsel select{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:3px 6px;background:var(--bg);color:var(--ink);min-height:32px}
+.cartbtn{position:relative;display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;padding:8px 4px;min-height:44px}
+.cartbtn svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cartbtn .n{position:absolute;top:2px;left:18px;background:var(--red);color:#fff;font-size:12px;font-weight:800;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+.cartbtn .n[data-z]{display:none}
+.addbtn{font:inherit;font-weight:600;border:2px solid var(--red);background:var(--red);color:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;min-height:44px}
+.addbtn.in{background:transparent;color:var(--red)}
+.cartlist{display:grid;gap:12px;max-width:820px}
+.line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--card)}
+.line img{width:72px;height:72px;object-fit:contain;background:#fff;border-radius:10px}
+.line h3{margin:0;font-size:16px;line-height:1.25}
+.line .lp{color:var(--red);font-weight:800}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{font:inherit;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:800}
+.qty span{min-width:22px;text-align:center;font-weight:600}
+.rm{font:inherit;font-size:13px;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;padding:6px 0}
+.totalrow{display:flex;justify-content:space-between;align-items:center;max-width:820px;margin:18px 0 6px;font-size:22px;font-weight:800}
+.totalrow b{color:var(--red)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.btn.red{background:var(--red);color:#fff}
+.btn.out{background:transparent;color:var(--red);border:2px solid var(--red)}
+.note{color:var(--soft);max-width:46em}
+@media(max-width:620px){.cartbtn b{display:none}.line{grid-template-columns:56px minmax(0,1fr)}.line img{width:56px;height:56px}.line .qty{grid-column:2}}
 </style>
 </head>
 <body>
+<div class="topband"><div class="wrap"><div class="band-l"><span id="band1"></span><span id="band2"></span><span id="band3"></span></div>
+  <label class="langsel"><select id="lang" aria-label="Langue"><option value="fr">Français</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="en">English</option></select></label></div></div>
 <header>
-  <div class="wrap">
-    <a class="logo" href="#top">Smar<span>lee</span></a>
-    <nav>
-      <a href="#produits">Produits</a>
-      <a href="#a-propos">Qui sommes-nous</a>
-      <a href="#commander">Commander</a>
-    </nav>
+  <div class="wrap head">
+    <a class="logo" href="#/">Smar<span>lee</span></a>
+    <form class="search" id="search" role="search">
+      <input id="q" type="search">
+      <button type="submit" id="qbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span id="qbtntxt"></span></button>
+    </form>
+    <nav class="links"><a href="#/a-propos" id="l_about"></a><a href="#/contact" id="l_contact"></a></nav>
+    <a class="cartbtn" href="#/panier" id="cartlink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.1"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg><span class="n" id="cartn"></span><b id="cartlbl"></b></a>
   </div>
+  <nav class="menu" id="menunav"><div class="wrap" id="menu"></div></nav>
 </header>
-
-<main id="top">
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <h1>Des petits outils de cuisine qui simplifient le quotidien</h1>
-        <p>Smarlee sélectionne des ustensiles pratiques, simples à utiliser et à prix doux, pour cuisiner plus vite et plus facilement.</p>
-        <a class="btn" href="#produits">Voir les produits</a>
-        <div class="facts"><span>Livraison en Belgique</span></div>
-      </div>
-      <figure class="couverture"><img src="images/couverture-famille.jpg" alt="Famille souriante avec des sacs de courses"></figure>
-    </div>
-  </div>
-
-  <section id="produits">
-    <div class="wrap">
-      <h2>Nos produits</h2>
-      <p class="lead">Notre première sélection d'ustensiles de cuisine. Les prix sont indiqués en euros.</p>
-      <div class="grid" id="liste"></div>
-    </div>
-  </section>
-
-  <section class="about" id="a-propos">
-    <div class="wrap">
-      <div>
-        <h2>Qui sommes-nous</h2>
-        <p>Smarlee est une jeune boutique qui démarre son activité en décembre 2026. Nous proposons des ustensiles et des petits gadgets de cuisine choisis pour leur côté pratique.</p>
-        <p>Notre catalogue est encore petit et il va s'agrandir peu à peu. Chaque produit présenté ici est disponible à la commande, au prix affiché.</p>
-      </div>
-      <div id="commander">
-        <h2>Comment commander</h2>
-        <ol class="steps">
-          <li>Choisissez votre produit dans la liste ci-dessus.</li>
-          <li>Envoyez-nous un message sur notre page Facebook Smarlee avec le nom du produit et la quantité.</li>
-          <li>Nous vous répondons pour confirmer la commande, le total et la livraison en Belgique.</li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <div class="box">
-        <h2>Nous contacter</h2>
-        <p>Pour toute question ou commande, écrivez-nous sur notre page Facebook <a href="https://www.facebook.com/profile.php?id=61597577858531" target="_blank" rel="noopener"><strong>Smarlee</strong></a>, ou par email à <a href="mailto:smarleestore@gmail.com"><strong>smarleestore@gmail.com</strong></a>. Nous répondons à chaque message.</p>
-        <p>Livraison en Belgique uniquement pour le moment. Pas de paiement en ligne sur ce site : tout se règle avec nous par message.</p>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap"><span>© 2026 Smarlee LLC</span><span>Ustensiles et gadgets de cuisine</span></div>
-</footer>
-
+<main id="app"></main>
+<footer><div class="wrap"><span>© 2026 Smarlee LLC</span><span id="foot"></span></div></footer>
 <script>
 {
-  const produits = [
-    {img:'coupe-legumes.jpg', nom:'Coupe-légumes multifonction', prix:'29,90 €', texte:"Tranches, dés, bâtonnets ou râpé : plusieurs lames qui se changent en un geste, avec un bac qui récupère tout."},
-    {img:'effiloche-poulet.jpg', nom:'Effiloche-poulet', prix:'9,90 €', texte:"Effilochez poulet, porc ou bœuf cuits en quelques tours, sans vous brûler les doigts."},
-    {img:'set-silicone.jpg', nom:'Set de 12 ustensiles en silicone', prix:'18,80 €', texte:"Spatules, louche, cuillères et pince en silicone avec manche en bois, rangés dans leur pot. Ne rayent pas les poêles."},
-    {img:'ouvre-boite.png', nom:'Ouvre-boîte manuel', prix:'15,90 €', texte:"Ouvrez vos conserves sans effort. Compact et facile à prendre en main, il se range dans n'importe quel tiroir."},
-    {img:'set-ustensiles.png', nom:"Set d'ustensiles de cuisine", prix:'19,90 €', texte:"Râpe, éplucheur, ouvre-bouteille, coupe-pizza et effeuilleur d'herbes réunis sur un seul anneau."},
-    {img:'mini-hachoir.png', nom:'Mini hachoir manuel', prix:'18,90 €', texte:"Hachez l'ail, les oignons et les herbes en quelques tours, sans électricité. Facile à nettoyer."},
-    {img:'aiguiseur.png', nom:'Aiguiseur de couteaux', prix:'20,90 €', texte:"Un aiguiseur de table élégant qui redonne du tranchant à vos couteaux en quelques passages."},
-    {img:'balance.png', nom:'Balance de cuisine', prix:'29,90 €', texte:"Balance numérique en inox pour peser vos ingrédients au gramme près. Plate et facile à ranger."},
-    {img:'moulin-rotatif.png', nom:'Moulin à épices rotatif sur support', prix:'17,00 €', texte:"Il tient debout sur son support, sans miettes sur la table. Le réservoir transparent montre ce qu'il reste."},
-    {img:'aiguiseur-compact.png', nom:'Aiguiseur de couteaux compact', prix:'17,90 €', texte:"Petit format à garder sous la main : quelques passages et vos couteaux coupent à nouveau."},
-    {img:'girolle.png', nom:'Girolle à fromage', prix:'27,00 €', texte:"Pour faire de jolies rosettes de fromage en tournant la manivelle. Plateau en bois, lame en inox."},
-    {img:'moulin-gravite.png', nom:'Moulin électrique sel et poivre', prix:'22,90 €', texte:"Il suffit de l'incliner pour moudre : sel, poivre ou épices, d'une seule main. Fonctionne avec des piles."},
-    {img:'set-gadgets.png', nom:'Set de gadgets de cuisine', prix:'21,90 €', texte:"Râpe, éplucheur, coupe-pizza et effeuilleur d'herbes qui se rangent ensemble, en éventail, sur le plan de travail."},
-    {img:'blender-portable.png', nom:'Blender portable', prix:'47,90 €', texte:"Smoothies et jus partout avec vous. Rechargeable, avec écran et couvercle à bec qui se ferme."},
-    {img:'eplucheur.png', nom:'Éplucheur et ouvre-bouteille', prix:'15,90 €', texte:"Lame en inox bien affûtée et manche en bois confortable. Il sert aussi d'ouvre-bouteille."},
-    {img:'pot-doseur.png', nom:'Pot doseur avec couvercle', prix:'18,90 €', texte:"Pot en verre pour le sel, le sucre ou les épices, avec couvercle à charnière qui garde l'intérieur au sec."},
-    {img:'autocuiseur.png', nom:'Autocuiseur électrique', prix:'167,90 €', texte:"Riz, soupes, viandes, yaourt : des programmes prêts à l'emploi et une minuterie, pour cuisiner sans surveiller."},
-    {img:'distributeur-savon.png', nom:'Distributeur de savon avec éponge', prix:'23,90 €', texte:"Savon à portée de main et éponge rangée au sec, pour un évier toujours bien organisé. Éponge incluse."}
+  const PRODUITS = [{"id": "coupe-legumes", "img": "coupe-legumes.jpg", "prix": "34,20 €", "t": {"fr": {"n": "Coupe-légumes multifonction", "d": "Tranches, dés, bâtonnets ou râpé : plusieurs lames qui se changent en un geste, avec un bac qui récupère tout."}, "nl": {"n": "Multifunctionele groentesnijder", "d": "Plakjes, blokjes, staafjes of geraspt: meerdere messen die je in één beweging wisselt, met een bak die alles opvangt."}, "de": {"n": "Multifunktionaler Gemüseschneider", "d": "Scheiben, Würfel, Stifte oder gerieben: mehrere Klingen, mit einem Handgriff gewechselt, und ein Behälter, der alles auffängt."}, "en": {"n": "Multi-purpose vegetable cutter", "d": "Slices, dice, sticks or grated: several blades you swap in one move, with a tray that catches everything."}}}, {"id": "effiloche", "img": "effiloche-poulet.jpg", "prix": "13,70 €", "t": {"fr": {"n": "Effiloche-poulet", "d": "Effilochez poulet, porc ou bœuf cuits en quelques tours, sans vous brûler les doigts."}, "nl": {"n": "Vleesversnipperaar", "d": "Versnipper gekookte kip, varkens- of rundvlees in een paar draaien, zonder je vingers te verbranden."}, "de": {"n": "Fleischzerkleinerer", "d": "Gegartes Hähnchen, Schweine- oder Rindfleisch in wenigen Drehungen zerpflücken, ohne sich die Finger zu verbrennen."}, "en": {"n": "Chicken shredder", "d": "Shred cooked chicken, pork or beef in a few turns, without burning your fingers."}}}, {"id": "set-silicone", "img": "set-silicone.jpg", "prix": "23,20 €", "t": {"fr": {"n": "Set de 12 ustensiles en silicone", "d": "Spatules, louche, cuillères et pince en silicone avec manche en bois, rangés dans leur pot. Ne rayent pas les poêles."}, "nl": {"n": "Set van 12 siliconen keukenhulpjes", "d": "Spatels, soeplepel, lepels en tang in silicone met houten handvat, opgeborgen in hun pot. Krassen je pannen niet."}, "de": {"n": "12-teiliges Silikon-Küchenhelfer-Set", "d": "Pfannenwender, Schöpfkelle, Löffel und Zange aus Silikon mit Holzgriff, in ihrem Behälter verstaut. Zerkratzen keine Pfannen."}, "en": {"n": "12-piece silicone utensil set", "d": "Spatulas, ladle, spoons and tongs in silicone with wooden handles, stored in their holder. They won't scratch your pans."}}}, {"id": "ouvre-boite", "img": "ouvre-boite.png", "prix": "19,70 €", "t": {"fr": {"n": "Ouvre-boîte manuel", "d": "Ouvrez vos conserves sans effort. Compact et facile à prendre en main, il se range dans n'importe quel tiroir."}, "nl": {"n": "Handmatige blikopener", "d": "Open je blikken zonder moeite. Compact en handig vast te houden, past in elke lade."}, "de": {"n": "Manueller Dosenöffner", "d": "Öffnen Sie Konserven mühelos. Kompakt und griffig, passt in jede Schublade."}, "en": {"n": "Manual can opener", "d": "Open your cans with no effort. Compact and easy to hold, it fits in any drawer."}}}, {"id": "set-ustensiles", "img": "set-ustensiles.png", "prix": "23,70 €", "t": {"fr": {"n": "Set d'ustensiles de cuisine", "d": "Râpe, éplucheur, ouvre-bouteille, coupe-pizza et effeuilleur d'herbes réunis sur un seul anneau."}, "nl": {"n": "Set keukengereedschap", "d": "Rasp, dunschiller, flesopener, pizzasnijder en kruidenstripper samen aan één ring."}, "de": {"n": "Küchenhelfer-Set", "d": "Reibe, Schäler, Flaschenöffner, Pizzaschneider und Kräuterzupfer an einem einzigen Ring."}, "en": {"n": "Kitchen tool set", "d": "Grater, peeler, bottle opener, pizza cutter and herb stripper together on a single ring."}}}, {"id": "mini-hachoir", "img": "mini-hachoir.png", "prix": "22,70 €", "t": {"fr": {"n": "Mini hachoir manuel", "d": "Hachez l'ail, les oignons et les herbes en quelques tours, sans électricité. Facile à nettoyer."}, "nl": {"n": "Mini handhakmolen", "d": "Hak look, uien en kruiden in een paar draaien, zonder elektriciteit. Makkelijk schoon te maken."}, "de": {"n": "Mini-Handzerkleinerer", "d": "Knoblauch, Zwiebeln und Kräuter in wenigen Drehungen hacken, ganz ohne Strom. Leicht zu reinigen."}, "en": {"n": "Mini manual chopper", "d": "Chop garlic, onions and herbs in a few turns, no electricity needed. Easy to clean."}}}, {"id": "aiguiseur", "img": "aiguiseur.png", "prix": "24,70 €", "t": {"fr": {"n": "Aiguiseur de couteaux", "d": "Un aiguiseur de table élégant qui redonne du tranchant à vos couteaux en quelques passages."}, "nl": {"n": "Messenslijper", "d": "Een elegante tafelslijper die je messen in een paar halen weer scherp maakt."}, "de": {"n": "Messerschärfer", "d": "Ein eleganter Tischschärfer, der Ihre Messer in wenigen Zügen wieder scharf macht."}, "en": {"n": "Knife sharpener", "d": "An elegant countertop sharpener that brings your knives back to a sharp edge in a few strokes."}}}, {"id": "balance", "img": "balance.png", "prix": "34,20 €", "t": {"fr": {"n": "Balance de cuisine", "d": "Balance numérique en inox pour peser vos ingrédients au gramme près. Plate et facile à ranger."}, "nl": {"n": "Keukenweegschaal", "d": "Digitale weegschaal in roestvrij staal om je ingrediënten tot op de gram te wegen. Plat en makkelijk op te bergen."}, "de": {"n": "Küchenwaage", "d": "Digitale Edelstahlwaage, die Ihre Zutaten grammgenau wiegt. Flach und leicht zu verstauen."}, "en": {"n": "Kitchen scale", "d": "Stainless steel digital scale to weigh your ingredients to the gram. Flat and easy to store."}}}, {"id": "moulin-rotatif", "img": "moulin-rotatif.png", "prix": "20,80 €", "t": {"fr": {"n": "Moulin à épices rotatif sur support", "d": "Il tient debout sur son support, sans miettes sur la table. Le réservoir transparent montre ce qu'il reste."}, "nl": {"n": "Draaiende kruidenmolen met houder", "d": "Hij staat rechtop in zijn houder, zonder kruimels op tafel. Het doorzichtige reservoir toont wat er nog over is."}, "de": {"n": "Drehbare Gewürzmühle mit Ständer", "d": "Sie steht aufrecht in ihrem Ständer, ohne Krümel auf dem Tisch. Der durchsichtige Behälter zeigt, wie viel noch übrig ist."}, "en": {"n": "Rotary spice grinder with stand", "d": "It stands upright on its stand, with no crumbs on the table. The clear container shows what's left."}}}, {"id": "aiguiseur-compact", "img": "aiguiseur-compact.png", "prix": "21,70 €", "t": {"fr": {"n": "Aiguiseur de couteaux compact", "d": "Petit format à garder sous la main : quelques passages et vos couteaux coupent à nouveau."}, "nl": {"n": "Compacte messenslijper", "d": "Klein formaat om altijd bij de hand te hebben: een paar halen en je messen snijden weer."}, "de": {"n": "Kompakter Messerschärfer", "d": "Kleines Format, immer griffbereit: ein paar Züge und Ihre Messer schneiden wieder."}, "en": {"n": "Compact knife sharpener", "d": "Small enough to keep at hand: a few strokes and your knives cut again."}}}, {"id": "girolle", "img": "girolle.png", "prix": "31,30 €", "t": {"fr": {"n": "Girolle à fromage", "d": "Pour faire de jolies rosettes de fromage en tournant la manivelle. Plateau en bois, lame en inox."}, "nl": {"n": "Kaasschaaf girolle", "d": "Maak mooie kaasrozetjes door aan de slinger te draaien. Houten plank, roestvrijstalen mes."}, "de": {"n": "Käsehobel Girolle", "d": "Für hübsche Käserosetten einfach an der Kurbel drehen. Holzbrett, Edelstahlklinge."}, "en": {"n": "Cheese curler (girolle)", "d": "Make pretty cheese rosettes by turning the handle. Wooden board, stainless steel blade."}}}, {"id": "moulin-electrique", "img": "moulin-gravite.png", "prix": "27,20 €", "t": {"fr": {"n": "Moulin électrique sel et poivre", "d": "Il suffit de l'incliner pour moudre : sel, poivre ou épices, d'une seule main. Fonctionne avec des piles."}, "nl": {"n": "Elektrische zout- en pepermolen", "d": "Gewoon kantelen om te malen: zout, peper of kruiden, met één hand. Werkt op batterijen."}, "de": {"n": "Elektrische Salz- und Pfeffermühle", "d": "Einfach kippen, und sie mahlt: Salz, Pfeffer oder Gewürze, mit einer Hand. Batteriebetrieben."}, "en": {"n": "Electric salt and pepper grinder", "d": "Just tilt it to grind: salt, pepper or spices, with one hand. Battery operated."}}}, {"id": "set-gadgets", "img": "set-gadgets.png", "prix": "26,20 €", "t": {"fr": {"n": "Set de gadgets de cuisine", "d": "Râpe, éplucheur, coupe-pizza et effeuilleur d'herbes qui se rangent ensemble, en éventail, sur le plan de travail."}, "nl": {"n": "Set keukengadgets", "d": "Rasp, dunschiller, pizzasnijder en kruidenstripper die samen als een waaier op het aanrecht staan."}, "de": {"n": "Küchengadget-Set", "d": "Reibe, Schäler, Pizzaschneider und Kräuterzupfer, die zusammen wie ein Fächer auf der Arbeitsfläche stehen."}, "en": {"n": "Kitchen gadget set", "d": "Grater, peeler, pizza cutter and herb stripper that stand together like a fan on the worktop."}}}, {"id": "blender", "img": "blender-portable.png", "prix": "52,20 €", "t": {"fr": {"n": "Blender portable", "d": "Smoothies et jus partout avec vous. Rechargeable, avec écran et couvercle à bec qui se ferme."}, "nl": {"n": "Draagbare blender", "d": "Smoothies en sapjes overal mee naartoe. Oplaadbaar, met scherm en afsluitbaar drinkdeksel."}, "de": {"n": "Tragbarer Mixer", "d": "Smoothies und Säfte überall dabei. Aufladbar, mit Display und verschließbarem Trinkdeckel."}, "en": {"n": "Portable blender", "d": "Smoothies and juices wherever you go. Rechargeable, with a display and a lid with a spout that closes."}}}, {"id": "eplucheur", "img": "eplucheur.png", "prix": "19,70 €", "t": {"fr": {"n": "Éplucheur et ouvre-bouteille", "d": "Lame en inox bien affûtée et manche en bois confortable. Il sert aussi d'ouvre-bouteille."}, "nl": {"n": "Dunschiller en flesopener", "d": "Scherp roestvrijstalen mes en comfortabel houten handvat. Doet ook dienst als flesopener."}, "de": {"n": "Schäler mit Flaschenöffner", "d": "Scharfe Edelstahlklinge und bequemer Holzgriff. Dient auch als Flaschenöffner."}, "en": {"n": "Peeler and bottle opener", "d": "Sharp stainless steel blade and a comfortable wooden handle. It also works as a bottle opener."}}}, {"id": "pot-doseur", "img": "pot-doseur.png", "prix": "22,70 €", "t": {"fr": {"n": "Pot doseur avec couvercle", "d": "Pot en verre pour le sel, le sucre ou les épices, avec couvercle à charnière qui garde l'intérieur au sec."}, "nl": {"n": "Doseerpot met deksel", "d": "Glazen pot voor zout, suiker of kruiden, met een scharnierdeksel dat de inhoud droog houdt."}, "de": {"n": "Dosierglas mit Deckel", "d": "Glasbehälter für Salz, Zucker oder Gewürze, mit Klappdeckel, der den Inhalt trocken hält."}, "en": {"n": "Measuring jar with lid", "d": "Glass jar for salt, sugar or spices, with a hinged lid that keeps the inside dry."}}}, {"id": "autocuiseur", "img": "autocuiseur.png", "prix": "175,20 €", "t": {"fr": {"n": "Autocuiseur électrique", "d": "Riz, soupes, viandes, yaourt : des programmes prêts à l'emploi et une minuterie, pour cuisiner sans surveiller."}, "nl": {"n": "Elektrische snelkookpan", "d": "Rijst, soep, vlees, yoghurt: kant-en-klare programma's en een timer, om te koken zonder toezicht."}, "de": {"n": "Elektrischer Schnellkochtopf", "d": "Reis, Suppen, Fleisch, Joghurt: fertige Programme und ein Timer, damit Sie kochen können, ohne danebenzustehen."}, "en": {"n": "Electric pressure cooker", "d": "Rice, soups, meat, yoghurt: ready-made programmes and a timer, so you can cook without watching."}}}, {"id": "distributeur", "img": "distributeur-savon.png", "prix": "28,20 €", "t": {"fr": {"n": "Distributeur de savon avec éponge", "d": "Savon à portée de main et éponge rangée au sec, pour un évier toujours bien organisé. Éponge incluse."}, "nl": {"n": "Zeepdispenser met spons", "d": "Zeep binnen handbereik en de spons droog opgeborgen, voor een altijd opgeruimde gootsteen. Spons inbegrepen."}, "de": {"n": "Seifenspender mit Schwamm", "d": "Seife griffbereit und der Schwamm trocken verstaut, für eine stets ordentliche Spüle. Schwamm inklusive."}, "en": {"n": "Soap dispenser with sponge", "d": "Soap within reach and the sponge stored dry, for a tidy sink. Sponge included."}}}];
+const UI = {"fr": {"band1": "Livraison gratuite en Belgique", "band2": "Livraison en 3 à 4 semaines", "search": "Rechercher un produit", "searchBtn": "Rechercher", "about": "Qui sommes-nous", "contact": "Contact", "cats": "Catégories", "lang": "Langue", "c_cuisine": "Cuisine", "c_elec": "Petit électroménager", "c_tel": "Accessoires pour téléphone", "c_societe": "Jeux de société", "c_enfants": "Jeux pour enfants", "c_constr": "Jeux de construction", "c_cadeaux": "Idées cadeaux", "nprod": "{n} produits", "several": "Plusieurs idées", "soonT": "Bientôt disponible", "soonCat": "Les produits de cette catégorie arrivent bientôt sur Smarlee.", "soonGift": "Notre sélection de cadeaux arrive bientôt sur Smarlee.", "h1": "Tout pour la maison, en quelques clics", "heroP": "Des produits pratiques à petits prix, livrés en Belgique.", "heroBtn": "Voir les produits", "heroAlt": "Famille souriante avec des sacs de courses", "news": "Nouveautés", "seeAll": "Tout voir", "newsLead": "Les derniers produits arrivés chez Smarlee.", "newTag": "Nouveau", "promos": "Promos", "promosLead": "Bientôt disponible. Nos premières promotions arrivent prochainement.", "home": "Accueil", "giftsLead": "Trouvez le bon cadeau pour chacun.", "occ": "Cadeaux par occasion", "occLead": "Une idée pour chaque fête.", "g_homme": "Cadeau homme", "g_femme": "Cadeau femme", "g_enfant": "Cadeau enfant", "g_maman": "Cadeau maman", "g_ami": "Cadeau ami", "o_noel": "Noël", "o_valentin": "Saint-Valentin", "o_meres": "Fête des mères", "o_anniv": "Anniversaire", "results": "Résultats pour « {q} »", "found1": "1 produit trouvé.", "foundN": "{n} produits trouvés.", "noResult": "Aucun produit ne correspond pour l'instant. Écrivez-nous : nous pouvons peut-être le trouver pour vous.", "searchCrumb": "Recherche", "aboutP1": "Smarlee est une jeune boutique qui démarre son activité en décembre 2026. Nous proposons des ustensiles de cuisine et du petit électroménager choisis pour leur côté pratique.", "aboutP2": "Notre catalogue est encore petit et il va s'agrandir peu à peu. Chaque produit présenté ici est disponible à la commande, au prix affiché.", "order": "Comment commander", "step1": "Choisissez votre produit sur le site.", "step2": "Envoyez-nous un message sur notre page Facebook Smarlee ou par email, avec le nom du produit et la quantité.", "step3": "Nous vous répondons pour confirmer la commande, le total et la livraison en Belgique.", "contactH": "Nous contacter", "contactP": "Pour toute question ou commande, écrivez-nous sur notre page Facebook {fb}, ou par email à {mail}. Nous répondons à chaque message.", "contactP2": "Livraison en Belgique uniquement pour le moment. Pas de paiement en ligne sur ce site : tout se règle avec nous par message.", "cart": "Panier", "add": "Ajouter au panier", "inCart": "Dans le panier ({n})", "empty": "Votre panier est vide.", "emptyBtn": "Voir les produits", "remove": "Retirer", "total": "Total", "less": "Un de moins", "more": "Un de plus", "orderMail": "Commander par email", "orderFb": "Écrire sur Facebook", "cartNote": "Les prix comprennent la livraison gratuite en Belgique. Pas de paiement en ligne. Le bouton « Commander par email » prépare un message avec votre panier, et nous vous répondons pour confirmer la commande et la livraison en Belgique.", "mailSubject": "Commande Smarlee", "mailIntro": "Bonjour, je souhaite commander :", "mailEnd": "Mon nom et mon adresse de livraison :", "qty": "Quantité", "band3": "Contact par Facebook ou par email"}, "nl": {"band1": "Gratis levering in België", "band2": "Levering in 3 à 4 weken", "search": "Zoek een product", "searchBtn": "Zoeken", "about": "Over ons", "contact": "Contact", "cats": "Categorieën", "lang": "Taal", "c_cuisine": "Keuken", "c_elec": "Klein huishoudtoestel", "c_tel": "Telefoonaccessoires", "c_societe": "Gezelschapsspellen", "c_enfants": "Kinderspeelgoed", "c_constr": "Bouwspeelgoed", "c_cadeaux": "Cadeau-ideeën", "nprod": "{n} producten", "several": "Verschillende ideeën", "soonT": "Binnenkort beschikbaar", "soonCat": "De producten van deze categorie komen binnenkort naar Smarlee.", "soonGift": "Onze cadeauselectie komt binnenkort naar Smarlee.", "h1": "Alles voor in huis, in een paar klikken", "heroP": "Handige producten tegen kleine prijzen, geleverd in België.", "heroBtn": "Bekijk de producten", "heroAlt": "Lachend gezin met boodschappentassen", "news": "Nieuw", "seeAll": "Alles bekijken", "newsLead": "De nieuwste producten bij Smarlee.", "newTag": "Nieuw", "promos": "Promoties", "promosLead": "Binnenkort beschikbaar. Onze eerste promoties komen eraan.", "home": "Home", "giftsLead": "Vind het juiste cadeau voor iedereen.", "occ": "Cadeaus per gelegenheid", "occLead": "Een idee voor elk feest.", "g_homme": "Cadeau voor hem", "g_femme": "Cadeau voor haar", "g_enfant": "Cadeau voor kinderen", "g_maman": "Cadeau voor mama", "g_ami": "Cadeau voor een vriend", "o_noel": "Kerstmis", "o_valentin": "Valentijn", "o_meres": "Moederdag", "o_anniv": "Verjaardag", "results": "Resultaten voor „{q}”", "found1": "1 product gevonden.", "foundN": "{n} producten gevonden.", "noResult": "Er komt nog geen product overeen. Stuur ons een bericht: misschien kunnen we het voor u vinden.", "searchCrumb": "Zoeken", "aboutP1": "Smarlee is een jonge winkel die in december 2026 van start gaat. We bieden keukengerei en klein huishoudtoestel aan, gekozen omdat ze handig zijn.", "aboutP2": "Onze catalogus is nog klein en groeit stap voor stap. Elk product dat hier staat, kunt u bestellen tegen de getoonde prijs.", "order": "Hoe bestellen", "step1": "Kies uw product op de site.", "step2": "Stuur ons een bericht op onze Facebookpagina Smarlee of per e-mail, met de naam van het product en het aantal.", "step3": "We antwoorden om de bestelling, het totaal en de levering in België te bevestigen.", "contactH": "Contacteer ons", "contactP": "Voor elke vraag of bestelling kunt u ons schrijven op onze Facebookpagina {fb}, of per e-mail naar {mail}. We beantwoorden elk bericht.", "contactP2": "Voorlopig enkel levering in België. Geen online betaling op deze site: alles regelen we samen per bericht.", "cart": "Winkelmandje", "add": "In winkelmandje", "inCart": "In winkelmandje ({n})", "empty": "Uw winkelmandje is leeg.", "emptyBtn": "Bekijk de producten", "remove": "Verwijderen", "total": "Totaal", "less": "Eén minder", "more": "Eén meer", "orderMail": "Bestellen per e-mail", "orderFb": "Schrijf ons op Facebook", "cartNote": "De prijzen zijn inclusief gratis levering in België. Geen online betaling. De knop „Bestellen per e-mail” maakt een bericht met uw winkelmandje klaar, en we antwoorden om de bestelling en de levering in België te bevestigen.", "mailSubject": "Bestelling Smarlee", "mailIntro": "Hallo, ik wil graag bestellen:", "mailEnd": "Mijn naam en leveringsadres:", "qty": "Aantal", "band3": "Contact via Facebook of e-mail"}, "de": {"band1": "Kostenlose Lieferung in Belgien", "band2": "Lieferung in 3 bis 4 Wochen", "search": "Produkt suchen", "searchBtn": "Suchen", "about": "Über uns", "contact": "Kontakt", "cats": "Kategorien", "lang": "Sprache", "c_cuisine": "Küche", "c_elec": "Elektrische Küchengeräte", "c_tel": "Handyzubehör", "c_societe": "Gesellschaftsspiele", "c_enfants": "Kinderspiele", "c_constr": "Bauspiele", "c_cadeaux": "Geschenkideen", "nprod": "{n} Produkte", "several": "Mehrere Ideen", "soonT": "Bald verfügbar", "soonCat": "Die Produkte dieser Kategorie kommen bald zu Smarlee.", "soonGift": "Unsere Geschenkauswahl kommt bald zu Smarlee.", "h1": "Alles für Ihr Zuhause, mit wenigen Klicks", "heroP": "Praktische Produkte zu kleinen Preisen, geliefert in Belgien.", "heroBtn": "Produkte ansehen", "heroAlt": "Lächelnde Familie mit Einkaufstaschen", "news": "Neuheiten", "seeAll": "Alle ansehen", "newsLead": "Die neuesten Produkte bei Smarlee.", "newTag": "Neu", "promos": "Angebote", "promosLead": "Bald verfügbar. Unsere ersten Angebote kommen in Kürze.", "home": "Startseite", "giftsLead": "Finden Sie das passende Geschenk für jeden.", "occ": "Geschenke nach Anlass", "occLead": "Eine Idee für jedes Fest.", "g_homme": "Geschenk für Ihn", "g_femme": "Geschenk für Sie", "g_enfant": "Geschenk für Kinder", "g_maman": "Geschenk für Mama", "g_ami": "Geschenk für Freunde", "o_noel": "Weihnachten", "o_valentin": "Valentinstag", "o_meres": "Muttertag", "o_anniv": "Geburtstag", "results": "Ergebnisse für „{q}“", "found1": "1 Produkt gefunden.", "foundN": "{n} Produkte gefunden.", "noResult": "Noch kein passendes Produkt. Schreiben Sie uns: Vielleicht finden wir es für Sie.", "searchCrumb": "Suche", "aboutP1": "Smarlee ist ein junges Geschäft, das im Dezember 2026 startet. Wir bieten Küchenhelfer und elektrische Küchengeräte an, ausgewählt, weil sie praktisch sind.", "aboutP2": "Unser Katalog ist noch klein und wächst nach und nach. Jedes hier gezeigte Produkt kann zum angegebenen Preis bestellt werden.", "order": "So bestellen Sie", "step1": "Wählen Sie Ihr Produkt auf der Website.", "step2": "Schreiben Sie uns auf unserer Facebook-Seite Smarlee oder per E-Mail, mit dem Produktnamen und der Menge.", "step3": "Wir antworten Ihnen, um die Bestellung, den Gesamtbetrag und die Lieferung in Belgien zu bestätigen.", "contactH": "Kontakt", "contactP": "Für Fragen oder Bestellungen schreiben Sie uns auf unserer Facebook-Seite {fb} oder per E-Mail an {mail}. Wir beantworten jede Nachricht.", "contactP2": "Vorerst nur Lieferung in Belgien. Keine Online-Zahlung auf dieser Website: Alles wird per Nachricht mit uns geregelt.", "cart": "Warenkorb", "add": "In den Warenkorb", "inCart": "Im Warenkorb ({n})", "empty": "Ihr Warenkorb ist leer.", "emptyBtn": "Produkte ansehen", "remove": "Entfernen", "total": "Gesamt", "less": "Eins weniger", "more": "Eins mehr", "orderMail": "Per E-Mail bestellen", "orderFb": "Auf Facebook schreiben", "cartNote": "Die Preise enthalten die kostenlose Lieferung in Belgien. Keine Online-Zahlung. Die Schaltfläche „Per E-Mail bestellen“ bereitet eine Nachricht mit Ihrem Warenkorb vor, und wir antworten, um die Bestellung und die Lieferung in Belgien zu bestätigen.", "mailSubject": "Bestellung Smarlee", "mailIntro": "Hallo, ich möchte Folgendes bestellen:", "mailEnd": "Mein Name und meine Lieferadresse:", "qty": "Menge", "band3": "Kontakt über Facebook oder E-Mail"}, "en": {"band1": "Free delivery in Belgium", "band2": "Delivery in 3 to 4 weeks", "search": "Search for a product", "searchBtn": "Search", "about": "About us", "contact": "Contact", "cats": "Categories", "lang": "Language", "c_cuisine": "Kitchen", "c_elec": "Small appliances", "c_tel": "Phone accessories", "c_societe": "Board games", "c_enfants": "Kids' games", "c_constr": "Building games", "c_cadeaux": "Gift ideas", "nprod": "{n} products", "several": "Several ideas", "soonT": "Coming soon", "soonCat": "Products in this category are coming soon to Smarlee.", "soonGift": "Our gift selection is coming soon to Smarlee.", "h1": "Everything for your home, in a few clicks", "heroP": "Practical products at small prices, delivered in Belgium.", "heroBtn": "See the products", "heroAlt": "Smiling family with shopping bags", "news": "New arrivals", "seeAll": "See all", "newsLead": "The latest products at Smarlee.", "newTag": "New", "promos": "Deals", "promosLead": "Coming soon. Our first deals are on their way.", "home": "Home", "giftsLead": "Find the right gift for everyone.", "occ": "Gifts by occasion", "occLead": "An idea for every celebration.", "g_homme": "Gifts for him", "g_femme": "Gifts for her", "g_enfant": "Gifts for kids", "g_maman": "Gifts for mum", "g_ami": "Gifts for a friend", "o_noel": "Christmas", "o_valentin": "Valentine's Day", "o_meres": "Mother's Day", "o_anniv": "Birthday", "results": "Results for “{q}”", "found1": "1 product found.", "foundN": "{n} products found.", "noResult": "No product matches yet. Write to us: we may be able to find it for you.", "searchCrumb": "Search", "aboutP1": "Smarlee is a young shop starting out in December 2026. We offer kitchen utensils and small appliances, chosen because they are practical.", "aboutP2": "Our catalogue is still small and will grow step by step. Every product shown here can be ordered at the price displayed.", "order": "How to order", "step1": "Choose your product on the website.", "step2": "Send us a message on our Smarlee Facebook page or by email, with the product name and quantity.", "step3": "We reply to confirm the order, the total and delivery in Belgium.", "contactH": "Contact us", "contactP": "For any question or order, write to us on our Facebook page {fb}, or by email at {mail}. We answer every message.", "contactP2": "Delivery in Belgium only for now. No online payment on this website: everything is arranged with us by message.", "cart": "Cart", "add": "Add to cart", "inCart": "In cart ({n})", "empty": "Your cart is empty.", "emptyBtn": "See the products", "remove": "Remove", "total": "Total", "less": "One less", "more": "One more", "orderMail": "Order by email", "orderFb": "Write to us on Facebook", "cartNote": "Prices include free delivery in Belgium. No online payment. The “Order by email” button prepares a message with your cart, and we reply to confirm the order and delivery in Belgium.", "mailSubject": "Smarlee order", "mailIntro": "Hello, I would like to order:", "mailEnd": "My name and delivery address:", "qty": "Quantity", "band3": "Contact us on Facebook or by email"}};
+
+  const FB = 'https://www.facebook.com/profile.php?id=61597577858531', MAIL = 'smarleestore@gmail.com';
+  const ICON = {
+    tel:'<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>',
+    societe:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.3"/><circle cx="16" cy="16" r="1.3"/><circle cx="12" cy="12" r="1.3"/></svg>',
+    enfants:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M8.5 6.5 6 4M15.5 6.5 18 4"/><path d="M6 21c0-4 2.7-7 6-7s6 3 6 7"/></svg>',
+    construction:'<svg viewBox="0 0 24 24"><rect x="3" y="12" width="8" height="8" rx="1"/><rect x="13" y="12" width="8" height="8" rx="1"/><rect x="8" y="4" width="8" height="8" rx="1"/></svg>',
+    cadeau:'<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 13h18M12 9v12"/><path d="M12 9C10 5 6.5 5.5 7.5 8 8 9 12 9 12 9zM12 9c2-4 5.5-3.5 4.5-1-.5 1-4.5 1-4.5 1z"/></svg>',
+    promo:'<svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg>',
+    homme:'<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></svg>',
+    femme:'<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M6 21l2-6h8l2 6"/></svg>',
+    coeur:'<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z"/></svg>',
+    ami:'<svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-3.5 2.5-6 5.5-6s5.5 2.5 5.5 6M13.5 14.3c.8-.2 1.6-.3 2.5-.3 3 0 5 2.5 5 6"/></svg>',
+    sapin:'<svg viewBox="0 0 24 24"><path d="M12 2l5 7h-3l4 6h-4l3 5H7l3-5H6l4-6H7z"/><path d="M12 20v2"/></svg>',
+    gateau:'<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="9" rx="1.5"/><path d="M4 15c2 1.5 4 1.5 6 0s4-1.5 6 0 2.7 1 4 0"/><path d="M12 7v4M12 4.5v.5"/></svg>',
+    fleur:'<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="2.5"/><path d="M12 6.5c0-3 3-3 3-1.5S12 6.5 12 6.5zM12 6.5c0-3-3-3-3-1.5s3 1.5 3 1.5zM14.5 9c3 0 3 3 1.5 3s-1.5-3-1.5-3zM9.5 9c-3 0-3 3-1.5 3s1.5-3 1.5-3z"/><path d="M12 11.5V21M12 17c-2-2-4-1.5-4-1.5M12 16c2-2 4-1.5 4-1.5"/></svg>'
+  };
+  const byId = id => PRODUITS.find(p => p.id === id);
+  const ELEC = ['blender','autocuiseur','moulin-electrique'].map(byId);
+  const NOUV = ['blender','autocuiseur','moulin-electrique','pot-doseur','set-gadgets','distributeur','eplucheur','coupe-legumes'].map(byId);
+  const cats = [
+    {slug:'cuisine', k:'c_cuisine', img:'coupe-legumes.jpg', items: PRODUITS},
+    {slug:'petit-electromenager', k:'c_elec', img:'blender-portable.png', items: ELEC},
+    {slug:'accessoires-telephone', k:'c_tel', icon:'tel', items:[]},
+    {slug:'jeux-de-societe', k:'c_societe', icon:'societe', items:[]},
+    {slug:'jeux-enfants', k:'c_enfants', icon:'enfants', items:[]},
+    {slug:'jeux-de-construction', k:'c_constr', icon:'construction', items:[]},
+    {slug:'idees-cadeaux', k:'c_cadeaux', icon:'cadeau', items:null}
   ];
-  document.getElementById('liste').innerHTML = produits.map(p => `
+  const cadeaux = [{slug:'homme',k:'g_homme',icon:'homme'},{slug:'femme',k:'g_femme',icon:'femme'},{slug:'enfant',k:'g_enfant',icon:'enfants'},{slug:'maman',k:'g_maman',icon:'coeur'},{slug:'ami',k:'g_ami',icon:'ami'}];
+  const occasions = [{slug:'noel',k:'o_noel',icon:'sapin'},{slug:'saint-valentin',k:'o_valentin',icon:'coeur'},{slug:'fete-des-meres',k:'o_meres',icon:'fleur'},{slug:'anniversaire',k:'o_anniv',icon:'gateau'}];
+  const LANGS = ['fr','nl','de','en'];
+  let lang = 'fr';
+  try { const v = localStorage.getItem('smarlee-lang'); if (LANGS.includes(v)) lang = v; } catch (e) {}
+  let cart = {};
+  try { cart = JSON.parse(localStorage.getItem('smarlee-panier') || '{}') || {}; } catch (e) { cart = {}; }
+  Object.keys(cart).forEach(id => { if (!byId(id) || !(cart[id] > 0)) delete cart[id]; });
+  const save = () => { try { localStorage.setItem('smarlee-panier', JSON.stringify(cart)); } catch (e) {} };
+  const T = (k, v) => { let s = UI[lang][k]; for (const x in v || {}) s = s.replace('{' + x + '}', v[x]); return s; };
+  const N = p => p.t[lang].n, D = p => p.t[lang].d;
+  const cents = prix => Math.round(parseFloat(prix.replace(/[^0-9,]/g, '').replace(',', '.')) * 100);
+  const euro = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
+  const app = document.getElementById('app');
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const addLabel = p => cart[p.id] ? T('inCart', {n: cart[p.id]}) : T('add');
+  const card = (p, neuf) => `
     <article class="card">
-      <div class="ph"><img src="images/${p.img}" alt="${p.nom}, ${p.prix}" loading="lazy"></div>
-      <div class="body">
-        <h3>${p.nom}</h3>
-        <p>${p.texte}</p>
+      <div class="ph"><img src="images/${p.img}" alt="${esc(N(p))}, ${p.prix}" loading="lazy"></div>
+      <div class="body">${neuf ? `<span class="tag">${T('newTag')}</span>` : ''}
+        <h3>${esc(N(p))}</h3>
+        <p>${esc(D(p))}</p>
         <div class="price">${p.prix}</div>
+        <button type="button" class="addbtn${cart[p.id] ? ' in' : ''}" data-add="${p.id}">${addLabel(p)}</button>
       </div>
-    </article>`).join('');
+    </article>`;
+  const count = c => c.items === null ? T('several') : c.items.length ? T('nprod', {n: c.items.length}) : T('soonT');
+  const tile = (href, nom, sous, img, icon) => `<a class="tile" href="${href}"><span class="ic">${img ? `<img src="images/${img}" alt="">` : ICON[icon]}</span><span><b>${esc(nom)}</b><small>${esc(sous)}</small></span></a>`;
+  const soon = t => `<div class="soon"><strong>${T('soonT')}</strong>${esc(t || T('soonCat'))}</div>`;
+  const crumbs = parts => `<div class="wrap"><div class="crumbs"><a href="#/">${T('home')}</a>${parts.map(x => ' › ' + x).join('')}</div></div>`;
+  const infos = () => `
+  <section class="about" id="a-propos">
+    <div class="wrap">
+      <div><h2>${T('about')}</h2><p>${T('aboutP1')}</p><p>${T('aboutP2')}</p></div>
+      <div id="commander"><h2>${T('order')}</h2>
+        <ol class="steps"><li>${T('step1')}</li><li>${T('step2')}</li><li>${T('step3')}</li></ol>
+      </div>
+    </div>
+  </section>
+  <section class="contact" id="contact">
+    <div class="wrap"><div class="box">
+      <h2>${T('contactH')}</h2>
+      <p>${T('contactP', {fb: `<a href="${FB}" target="_blank" rel="noopener"><strong>Smarlee</strong></a>`, mail: `<a href="mailto:${MAIL}"><strong>${MAIL}</strong></a>`})}</p>
+      <p>${T('contactP2')}</p>
+    </div></div>
+  </section>`;
+  const home = () => `
+    <div class="wrap top">
+      <div class="banner">
+        <div class="txt"><h1>${T('h1')}</h1><p>${T('heroP')}</p><a class="btn" href="#/categorie/cuisine">${T('heroBtn')}</a></div>
+        <img src="images/couverture-famille.jpg" alt="${esc(T('heroAlt'))}">
+      </div>
+      <div class="tiles">${cats.map(c => tile('#/categorie/' + c.slug, T(c.k), count(c), c.img, c.icon)).join('')}</div>
+    </div>
+    <section><div class="wrap">
+      <div class="row-head"><h2>${T('news')}</h2><a href="#/categorie/cuisine">${T('seeAll')}</a></div>
+      <p class="lead">${T('newsLead')}</p>
+      <div class="grid">${NOUV.map(p => card(p, true)).join('')}</div>
+    </div></section>
+    <section><div class="wrap"><div class="promo">${ICON.promo}<div><h2>${T('promos')}</h2><p class="lead" style="margin:0">${T('promosLead')}</p></div></div></div></section>` + infos();
+  const grid2 = list => `<div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">${list.map(g => tile('#/cadeaux/' + g.slug, T(g.k), T('soonT'), null, g.icon)).join('')}</div>`;
+  function categorie(c){
+    if (c.slug === 'idees-cadeaux') return crumbs([esc(T(c.k))]) + `
+      <section style="padding-top:10px"><div class="wrap"><h2>${T('c_cadeaux')}</h2><p class="lead">${T('giftsLead')}</p>${grid2(cadeaux)}</div></section>
+      <section style="padding-top:0"><div class="wrap"><h2>${T('occ')}</h2><p class="lead">${T('occLead')}</p>${grid2(occasions)}</div></section>`;
+    return crumbs([esc(T(c.k))]) + `<section style="padding-top:10px"><div class="wrap"><h2>${esc(T(c.k))}</h2>
+      ${c.items.length ? `<p class="lead">${T('nprod', {n: c.items.length})}</p><div class="grid">${c.items.map(p => card(p)).join('')}</div>` : soon()}
+    </div></section>`;
+  }
+  function cadeau(slug){
+    const g = cadeaux.concat(occasions).find(x => x.slug === slug);
+    if (!g) return home();
+    return crumbs([`<a href="#/categorie/idees-cadeaux">${T('c_cadeaux')}</a>`, esc(T(g.k))]) +
+      `<section style="padding-top:10px"><div class="wrap"><h2>${esc(T(g.k))}</h2>${soon(T('soonGift'))}</div></section>`;
+  }
+  const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  function recherche(q){
+    const mots = norm(q).split(/\s+/).filter(Boolean);
+    const res = PRODUITS.filter(p => mots.every(m => norm(N(p) + ' ' + D(p)).includes(m)));
+    return crumbs([T('searchCrumb')]) + `<section style="padding-top:10px"><div class="wrap"><h2>${esc(T('results', {q}))}</h2>
+      ${res.length ? `<p class="lead">${res.length === 1 ? T('found1') : T('foundN', {n: res.length})}</p><div class="grid">${res.map(p => card(p)).join('')}</div>` : soon(T('noResult'))}
+    </div></section>`;
+  }
+  function panier(){
+    const ids = Object.keys(cart);
+    if (!ids.length) return crumbs([T('cart')]) + `<section style="padding-top:10px"><div class="wrap"><h2>${T('cart')}</h2><div class="soon"><strong>${T('empty')}</strong><a class="btn red" href="#/categorie/cuisine" style="margin-top:12px">${T('emptyBtn')}</a></div></div></section>`;
+    let total = 0;
+    const lines = ids.map(id => { const p = byId(id), q = cart[id]; total += cents(p.prix) * q; return `
+      <div class="line"><img src="images/${p.img}" alt="">
+        <div><h3>${esc(N(p))}</h3><span class="lp">${p.prix}</span> <button type="button" class="rm" data-rm="${id}">${T('remove')}</button></div>
+        <div class="qty"><button type="button" data-q="${id}" data-d="-1" aria-label="${esc(T('less'))}">−</button><span aria-label="${esc(T('qty'))}">${q}</span><button type="button" data-q="${id}" data-d="1" aria-label="${esc(T('more'))}">+</button></div>
+      </div>`; }).join('');
+    const body = T('mailIntro') + '\n\n' + ids.map(id => { const p = byId(id); return '- ' + cart[id] + ' x ' + N(p) + ' (' + p.prix + ')'; }).join('\n') + '\n\n' + T('total') + ' : ' + euro(total) + '\n\n' + T('mailEnd') + '\n';
+    const mail = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(T('mailSubject')) + '&body=' + encodeURIComponent(body);
+    return crumbs([T('cart')]) + `<section style="padding-top:10px"><div class="wrap"><h2>${T('cart')}</h2>
+      <div class="cartlist">${lines}</div>
+      <div class="totalrow"><span>${T('total')}</span><b>${euro(total)}</b></div>
+      <div class="actions"><a class="btn red" href="${mail}">${T('orderMail')}</a><a class="btn out" href="${FB}" target="_blank" rel="noopener">${T('orderFb')}</a></div>
+      <p class="note">${T('cartNote')}</p>
+    </div></section>`;
+  }
+  function chrome(){
+    document.documentElement.lang = lang;
+    document.getElementById('lang').value = lang;
+    document.getElementById('lang').setAttribute('aria-label', T('lang'));
+    document.getElementById('band1').textContent = T('band1');
+    document.getElementById('band2').textContent = T('band2');
+    document.getElementById('band3').textContent = T('band3');
+    document.getElementById('q').placeholder = T('search');
+    document.getElementById('q').setAttribute('aria-label', T('search'));
+    document.getElementById('qbtntxt').textContent = T('searchBtn');
+    document.getElementById('l_about').textContent = T('about');
+    document.getElementById('l_contact').textContent = T('contact');
+    document.getElementById('cartlbl').textContent = T('cart');
+    document.getElementById('menunav').setAttribute('aria-label', T('cats'));
+    document.getElementById('foot').textContent = T('band1');
+    document.getElementById('menu').innerHTML = cats.map(c => `<a href="#/categorie/${c.slug}" data-slug="${c.slug}">${esc(T(c.k))}</a>`).join('');
+    badge();
+  }
+  function badge(){
+    const n = Object.values(cart).reduce((a, b) => a + b, 0), el = document.getElementById('cartn');
+    el.textContent = n; if (n) el.removeAttribute('data-z'); else el.setAttribute('data-z', '');
+    document.getElementById('cartlink').setAttribute('aria-label', T('cart') + ' (' + n + ')');
+  }
+  function route(keep){
+    const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+    const [a, b] = h.split('/');
+    let html, scroll = null, actif = null;
+    if (a === 'categorie' && cats.find(c => c.slug === b)) { actif = b; html = categorie(cats.find(c => c.slug === b)); }
+    else if (a === 'cadeaux') { actif = 'idees-cadeaux'; html = cadeau(b); }
+    else if (a.startsWith('recherche')) html = recherche(new URLSearchParams(h.split('?')[1] || '').get('q') || '');
+    else if (a === 'panier') html = panier();
+    else { html = home(); if (a === 'a-propos' || a === 'contact') scroll = a; }
+    const y = window.scrollY;
+    app.innerHTML = html;
+    document.querySelectorAll('#menu a').forEach(x => x.classList.toggle('on', x.dataset.slug === actif));
+    if (keep === true) window.scrollTo(0, y);
+    else if (scroll) document.getElementById(scroll).scrollIntoView(); else window.scrollTo(0, 0);
+  }
+  app.addEventListener('click', e => {
+    const add = e.target.closest('[data-add]'), q = e.target.closest('[data-q]'), rm = e.target.closest('[data-rm]');
+    if (add) { const id = add.dataset.add; cart[id] = (cart[id] || 0) + 1; save(); badge(); add.textContent = addLabel(byId(id)); add.classList.add('in'); }
+    else if (q) { const id = q.dataset.q; cart[id] = (cart[id] || 0) + Number(q.dataset.d); if (cart[id] <= 0) delete cart[id]; save(); badge(); route(true); }
+    else if (rm) { delete cart[rm.dataset.rm]; save(); badge(); route(true); }
+  });
+  document.getElementById('lang').addEventListener('change', e => {
+    lang = e.target.value; try { localStorage.setItem('smarlee-lang', lang); } catch (x) {}
+    chrome(); route(true);
+  });
+  document.getElementById('search').addEventListener('submit', e => {
+    e.preventDefault();
+    const q = document.getElementById('q').value.trim();
+    if (q) location.hash = '#/recherche?q=' + encodeURIComponent(q);
+  });
+  window.addEventListener('hashchange', () => route());
+  chrome(); route();
 }
 </script>
 </body>
