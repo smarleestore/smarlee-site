@@ -238,7 +238,7 @@ const UI = {"fr": {"band1": "Livraison gratuite en Belgique", "band2": "Livraiso
   </section>`;
   const home = () => `
     <div class="hero2" role="img" aria-label="${esc(T('heroAlt'))}">
-      <div class="wrap"><div class="txt"><h1>${T('h1')}</h1><p>${T('heroP')}</p><a class="btn" href="#/categorie/cuisine">${T('heroBtn')}</a></div></div>
+      <div class="wrap"><div class="txt"><h1>${T('heroP')}</h1><a class="btn" href="#/categorie/cuisine">${T('heroBtn')}</a></div></div>
     </div>
     <div class="wrap"><div class="tiles small">${cats.map(c => tile('#/categorie/' + c.slug, T(c.k), count(c), c.img, c.icon)).join('')}</div></div>
     <section><div class="wrap">
