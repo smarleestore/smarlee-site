@@ -114,6 +114,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .xbox p{margin:0 0 10px}
 .eyebrow{color:var(--red);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 4px}
 @media(max-width:820px){.extra{grid-template-columns:minmax(0,1fr)}}
+
+.hero2{position:relative;background:url('images/couverture-famille.jpg') center 30%/cover no-repeat;min-height:clamp(340px,48vw,520px);display:flex;align-items:center}
+.hero2::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 65%)}
+.hero2 .wrap{position:relative;width:100%}
+.hero2 .txt{background:rgba(215,38,47,.92);color:#fff;max-width:500px;padding:30px 30px 32px;border-radius:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.hero2 h1{margin:0;font-size:clamp(28px,3.8vw,46px);line-height:1.05;font-weight:800}
+.hero2 p{margin:0;opacity:.95;font-size:17px}
+.tiles.small{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:-34px;position:relative;z-index:1}
+.tiles.small .tile{min-height:62px;padding:8px 10px;gap:10px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.tiles.small .tile .ic{width:42px;height:42px}
+.tiles.small .tile .ic svg{width:26px;height:26px}
+.tiles.small .tile b{font-size:14px}
+.tiles.small .tile small{font-size:12px}
+@media(max-width:620px){.hero2{min-height:420px;align-items:flex-end;padding-bottom:50px;background-position:60% center}.hero2 .txt{padding:22px}.tiles.small{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -217,13 +231,10 @@ const UI = {"fr": {"band1": "Livraison gratuite en Belgique", "band2": "Livraiso
     </div></div>
   </section>`;
   const home = () => `
-    <div class="wrap top">
-      <div class="banner">
-        <div class="txt"><h1>${T('h1')}</h1><p>${T('heroP')}</p><a class="btn" href="#/categorie/cuisine">${T('heroBtn')}</a></div>
-        <img src="images/couverture-famille.jpg" alt="${esc(T('heroAlt'))}">
-      </div>
-      <div class="tiles">${cats.map(c => tile('#/categorie/' + c.slug, T(c.k), count(c), c.img, c.icon)).join('')}</div>
+    <div class="hero2" role="img" aria-label="${esc(T('heroAlt'))}">
+      <div class="wrap"><div class="txt"><h1>${T('h1')}</h1><p>${T('heroP')}</p><a class="btn" href="#/categorie/cuisine">${T('heroBtn')}</a></div></div>
     </div>
+    <div class="wrap"><div class="tiles small">${cats.map(c => tile('#/categorie/' + c.slug, T(c.k), count(c), c.img, c.icon)).join('')}</div></div>
     <section><div class="wrap">
       <div class="row-head"><h2>${T('news')}</h2><a href="#/categorie/cuisine">${T('seeAll')}</a></div>
       <p class="lead">${T('newsLead')}</p>
