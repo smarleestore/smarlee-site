@@ -38,7 +38,7 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 10px}
 .lead{color:var(--soft);margin:0 0 34px;max-width:40em}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card .ph{background:#fff}
+.card .ph{background:#fff;aspect-ratio:1/1;display:flex;align-items:center}
 .card img{display:block;width:100%;height:auto}
 .card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h3{margin:0;font-size:19px;line-height:1.25}
@@ -126,6 +126,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
   const produits = [
+    {img:'coupe-legumes.jpg', nom:'Coupe-légumes multifonction', prix:'29,90 €', texte:"Tranches, dés, bâtonnets ou râpé : plusieurs lames qui se changent en un geste, avec un bac qui récupère tout."},
+    {img:'effiloche-poulet.jpg', nom:'Effiloche-poulet', prix:'9,90 €', texte:"Effilochez poulet, porc ou bœuf cuits en quelques tours, sans vous brûler les doigts."},
+    {img:'set-silicone.jpg', nom:'Set de 12 ustensiles en silicone', prix:'18,80 €', texte:"Spatules, louche, cuillères et pince en silicone avec manche en bois, rangés dans leur pot. Ne rayent pas les poêles."},
     {img:'ouvre-boite.png', nom:'Ouvre-boîte manuel', prix:'15,90 €', texte:"Ouvrez vos conserves sans effort. Compact et facile à prendre en main, il se range dans n'importe quel tiroir."},
     {img:'set-ustensiles.png', nom:"Set d'ustensiles de cuisine", prix:'19,90 €', texte:"Râpe, éplucheur, ouvre-bouteille, coupe-pizza et effeuilleur d'herbes réunis sur un seul anneau."},
     {img:'mini-hachoir.png', nom:'Mini hachoir manuel', prix:'18,90 €', texte:"Hachez l'ail, les oignons et les herbes en quelques tours, sans électricité. Facile à nettoyer."},
