@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smarlee</title>
+<meta name="claude:search" content="Site vitrine de Smarlee, une jeune boutique d'ustensiles et de petits gadgets de cuisine. On y voit les produits avec leur photo et leur prix en euros, une présentation de la boutique et la façon de commander par message. Page blanche et rouge, comme un petit catalogue en ligne.">
+<meta name="description" content="Smarlee : ustensiles et petits gadgets de cuisine pratiques. Livraison en Belgique, commande par message.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1d1716,#f5efec);--soft:light-dark(#6b5f5b,#bfb3ae);--red:#d7262f;--band:light-dark(#fbeceb,#2a1b19);--card:light-dark(#ffffff,#211816);--line:light-dark(#eadedc,#3a2b28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:26px;letter-spacing:-.5px;text-decoration:none}
+.logo span{color:var(--red)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--soft);padding:10px 0}
+nav a:hover,nav a:focus-visible{color:var(--red)}
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:56px}
+.hero h1{font-size:clamp(34px,5.4vw,54px);line-height:1.05;margin:0 0 18px;font-weight:800}
+.hero p{font-size:18px;max-width:34em;margin:0 0 26px;opacity:.95}
+.btn{display:inline-block;background:#fff;color:var(--red);font-weight:600;padding:13px 24px;border-radius:999px;text-decoration:none;min-height:44px}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero figure{margin:0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.hero img{display:block;width:100%;height:auto}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-weight:600}
+section{padding-block:64px}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 10px}
+.lead{color:var(--soft);margin:0 0 34px;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{background:#fff}
+.card img{display:block;width:100%;height:auto}
+.card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:19px;line-height:1.25}
+.card p{margin:0;color:var(--soft);font-size:15.5px;flex:1}
+.price{font-weight:800;font-size:24px;color:var(--red)}
+.about{background:var(--band)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.about p{margin:0 0 14px;max-width:36em}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{background:var(--card);border-radius:14px;padding:16px 18px 16px 62px;position:relative;border:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
+.contact .box{border:2px solid var(--red);border-radius:22px;padding:32px;display:grid;gap:12px;max-width:760px}
+.contact p{margin:0}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{padding-block:36px}section{padding-block:46px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Smar<span>lee</span></a>
+    <nav>
+      <a href="#produits">Produits</a>
+      <a href="#a-propos">Qui sommes-nous</a>
+      <a href="#commander">Commander</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Des petits outils de cuisine qui simplifient le quotidien</h1>
+        <p>Smarlee sélectionne des ustensiles pratiques, simples à utiliser et à prix doux, pour cuisiner plus vite et plus facilement.</p>
+        <a class="btn" href="#produits">Voir les produits</a>
+        <div class="facts"><span>Prix en euros</span><span>Livraison en Belgique</span><span>Commande par message</span></div>
+      </div>
+      <figure><img src="images/girolle.png" alt="Girolle à fromage Smarlee, 27,00 €"></figure>
+    </div>
+  </div>
+
+  <section id="produits">
+    <div class="wrap">
+      <h2>Nos produits</h2>
+      <p class="lead">Notre première sélection d'ustensiles de cuisine. Les prix sont indiqués en euros.</p>
+      <div class="grid" id="liste"></div>
+    </div>
+  </section>
+
+  <section class="about" id="a-propos">
+    <div class="wrap">
+      <div>
+        <h2>Qui sommes-nous</h2>
+        <p>Smarlee est une jeune boutique qui démarre son activité en décembre 2026. Nous proposons des ustensiles et des petits gadgets de cuisine choisis pour leur côté pratique.</p>
+        <p>Notre catalogue est encore petit et il va s'agrandir peu à peu. Chaque produit présenté ici est disponible à la commande, au prix affiché.</p>
+      </div>
+      <div id="commander">
+        <h2>Comment commander</h2>
+        <ol class="steps">
+          <li>Choisissez votre produit dans la liste ci-dessus.</li>
+          <li>Envoyez-nous un message sur notre page Facebook Smarlee avec le nom du produit et la quantité.</li>
+          <li>Nous vous répondons pour confirmer la commande, le total et la livraison en Belgique.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="box">
+        <h2>Nous contacter</h2>
+        <p>Pour toute question ou commande, écrivez-nous sur notre page Facebook <strong>Smarlee</strong>. Nous répondons à chaque message.</p>
+        <p>Livraison en Belgique uniquement pour le moment. Pas de paiement en ligne sur ce site : tout se règle avec nous par message.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Smarlee LLC</span><span>Ustensiles et gadgets de cuisine</span></div>
+</footer>
+
+<script>
+{
+  const produits = [
+    {img:'ouvre-boite.png', nom:'Ouvre-boîte manuel', prix:'15,90 €', texte:"Ouvrez vos conserves sans effort. Compact et facile à prendre en main, il se range dans n'importe quel tiroir."},
+    {img:'set-ustensiles.png', nom:"Set d'ustensiles de cuisine", prix:'19,90 €', texte:"Râpe, éplucheur, ouvre-bouteille, coupe-pizza et effeuilleur d'herbes réunis sur un seul anneau."},
+    {img:'mini-hachoir.png', nom:'Mini hachoir manuel', prix:'18,90 €', texte:"Hachez l'ail, les oignons et les herbes en quelques tours, sans électricité. Facile à nettoyer."},
+    {img:'aiguiseur.png', nom:'Aiguiseur de couteaux', prix:'20,90 €', texte:"Un aiguiseur de table élégant qui redonne du tranchant à vos couteaux en quelques passages."},
+    {img:'balance.png', nom:'Balance de cuisine', prix:'29,90 €', texte:"Balance numérique en inox pour peser vos ingrédients au gramme près. Plate et facile à ranger."},
+    {img:'moulin-rotatif.png', nom:'Moulin à épices rotatif sur support', prix:'17,00 €', texte:"Il tient debout sur son support, sans miettes sur la table. Le réservoir transparent montre ce qu'il reste."},
+    {img:'aiguiseur-compact.png', nom:'Aiguiseur de couteaux compact', prix:'17,90 €', texte:"Petit format à garder sous la main : quelques passages et vos couteaux coupent à nouveau."},
+    {img:'girolle.png', nom:'Girolle à fromage', prix:'27,00 €', texte:"Pour faire de jolies rosettes de fromage en tournant la manivelle. Plateau en bois, lame en inox."}
+  ];
+  document.getElementById('liste').innerHTML = produits.map(p => `
+    <article class="card">
+      <div class="ph"><img src="images/${p.img}" alt="${p.nom}, ${p.prix}" loading="lazy"></div>
+      <div class="body">
+        <h3>${p.nom}</h3>
+        <p>${p.texte}</p>
+        <div class="price">${p.prix}</div>
+      </div>
+    </article>`).join('');
+}
+</script>
+</body>
+</html>
