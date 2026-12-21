@@ -445,6 +445,7 @@ const UI = {"fr": {"band1": "Livraison gratuite en Belgique", "band2": "Livraiso
   document.getElementById('lang').addEventListener('change', e => {
     lang = e.target.value; try { localStorage.setItem('smarlee-lang', lang); } catch (x) {}
     chrome(); route(true);
+    if (window.smarleeTawkWidget && smarleeTawkWidget(lang) !== SMARLEE_TAWK_LOADED) location.reload();
   });
   document.getElementById('search').addEventListener('submit', e => {
     e.preventDefault();
@@ -488,11 +489,18 @@ const UI = {"fr": {"band1": "Livraison gratuite en Belgique", "band2": "Livraiso
 </script>
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
+// Un widget Tawk.to par langue du site (meme propriete). Vide = pas encore cree.
+var SMARLEE_TAWK = {fr:'1kad3f15p', en:'', nl:'', de:''};
+function smarleeTawkWidget(l){
+  if (!l) { try { l = localStorage.getItem('smarlee-lang') || 'fr'; } catch (e) { l = 'fr'; } }
+  return SMARLEE_TAWK[l] || ((l === 'nl' || l === 'de') && SMARLEE_TAWK.en) || SMARLEE_TAWK.fr;
+}
+var SMARLEE_TAWK_LOADED = smarleeTawkWidget();
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 (function(){
 var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
 s1.async=true;
-s1.src='https://embed.tawk.to/6b29870aa8746a7ba79bab3e/1kad3f15p';
+s1.src='https://embed.tawk.to/6b29870aa8746a7ba79bab3e/'+smarleeTawkWidget();
 s1.charset='UTF-8';
 s1.setAttribute('crossorigin','*');
 s0.parentNode.insertBefore(s1,s0);
