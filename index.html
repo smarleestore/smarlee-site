@@ -213,7 +213,7 @@ const UI = {"fr": {"band1": "Livraison gratuite en Belgique", "band2": "Livraiso
   };
   const byId = id => PRODUITS.find(p => p.id === id);
   const ELEC = ['blender','autocuiseur','moulin-electrique'].map(byId);
-  const NOUV = ['blender','autocuiseur','moulin-electrique','pot-doseur','set-gadgets','distributeur','eplucheur','coupe-legumes'].map(byId);
+  const NOUV = ['blender','coupe-legumes','autocuiseur','pot-doseur','moulin-electrique','set-gadgets','distributeur','eplucheur'].map(byId);
   const cats = [
     {slug:'cuisine', k:'c_cuisine', icon:'cuisine', photo:'categories/cuisine-ustensiles.jpg', items: PRODUITS},
     {slug:'petit-electromenager', k:'c_elec', icon:'elec', photo:'categories/electromenager.jpg', items: ELEC},
