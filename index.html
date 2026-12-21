@@ -167,6 +167,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--red)}
 .tiles.small .tile b,.tiles.small .tile small{color:#fff}
 .tiles.small .tile .ic{background:transparent}
 .tiles.small .tile .ic svg{stroke:#fff}
+.menu a.homelink{display:inline-flex;align-items:center;gap:6px;color:var(--red)}
+.menu a.homelink svg{width:20px;height:20px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -375,7 +377,7 @@ const UI = {"fr": {"band1": "Livraison gratuite en Belgique", "band2": "Livraiso
     document.getElementById('foot').textContent = T('band1');
     document.getElementById('faddr').textContent = T('addrShort');
     document.getElementById('flinks').innerHTML = Object.keys(PAGES).map(k => `<a href="#/infos/${k}">${esc(T(PAGES[k][0]))}</a>`).join('') + `<a href="#/contact">${esc(T('contact'))}</a>`;
-    document.getElementById('menu').innerHTML = cats.map(c => `<a href="#/categorie/${c.slug}" data-slug="${c.slug}">${esc(T(c.k))}</a>`).join('');
+    document.getElementById('menu').innerHTML = `<a href="#/" class="homelink" data-slug="" aria-label="${esc(T('home'))}" title="${esc(T('home'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>${esc(T('home'))}</a>` + cats.map(c => `<a href="#/categorie/${c.slug}" data-slug="${c.slug}">${esc(T(c.k))}</a>`).join('');
     badge();
   }
   function badge(){
