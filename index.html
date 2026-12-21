@@ -158,16 +158,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer .flinks{display:flex;gap:6px 18px;flex-wrap:wrap}
 footer a{text-decoration:none}footer a:hover{color:var(--red)}
 @media(max-width:620px){header{position:static}.search{flex-basis:100%;max-width:none}.orderform{grid-template-columns:minmax(0,1fr)}
-.cattiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:18px}
-.cattile{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.06)}
-.cattile:hover{border-color:var(--red)}
-.cattile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff}
-.cattile span{padding:8px 10px 10px;display:flex;flex-direction:column}
-.cattile b{font-size:14px;line-height:1.2}
-.cattile small{color:var(--soft);font-size:12px}
+.tiles.small .tile .ic img{object-fit:cover}
 .orderform .check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400}
 .orderform .check input{min-height:0;width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--red)}
-@media(max-width:620px){.cattiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -279,7 +272,7 @@ const UI = {"fr": {"band1": "Livraison gratuite en Belgique", "band2": "Livraiso
       <div class="txt"><h1>${T('heroP')}</h1><a class="btn" href="#/categorie/cuisine">${T('heroBtn')}</a></div>
       <img src="images/couverture-famille.jpg" width="612" height="395" alt="${esc(T('heroAlt'))}">
     </div></div>
-    <div class="wrap"><div class="cattiles">${cats.map(c => `<a class="cattile" href="#/categorie/${c.slug}"><img src="images/${c.photo}" alt="" loading="lazy"><span><b>${esc(T(c.k))}</b><small>${esc(count(c))}</small></span></a>`).join('')}</div></div>
+    <div class="wrap"><div class="tiles small">${cats.map(c => tile('#/categorie/' + c.slug, T(c.k), count(c), c.photo, c.icon)).join('')}</div></div>
     <section><div class="wrap">
       <div class="row-head"><h2>${T('news')}</h2><a href="#/categorie/cuisine">${T('seeAll')}</a></div>
       <p class="lead">${T('newsLead')}</p>
